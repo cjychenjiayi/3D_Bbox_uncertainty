@@ -1,5 +1,7 @@
 # GLENet Gaussian 3D Bounding Box Uncertainty
 
+The full SIGMA project, including 2D and 3D perception and the CARLA planning demo, is available in the [SIGMA repository](https://github.com/cjychenjiayi/SIGMA).
+
 This repository is forked from
 [Eaphan/GLENet](https://github.com/Eaphan/GLENet), which is built on
 OpenPCDet. The original GLENet code estimates **label uncertainty** with a
