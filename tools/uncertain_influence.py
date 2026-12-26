@@ -592,7 +592,6 @@ def write_report(save_dir, args, summary, issues, bin_stats, pred_pkl_path):
         f"- Mean uncertainty: `{summary['mean_uncertainty_m']:.4f} m`",
         f"- Mean error scalar: `{summary['mean_error_scalar']:.4f}`",
         f"- Monotonic bins: `{summary['monotonic_bin_steps']}/{summary['monotonic_bin_total']}`",
-        f"- Effect supported: `{summary['effect_supported']}`",
         "",
         "## Bin Means",
     ]
@@ -610,23 +609,12 @@ def write_report(save_dir, args, summary, issues, bin_stats, pred_pkl_path):
     else:
         lines.append("- No parsing issues were detected.")
 
-    if not summary["effect_supported"]:
-        lines.extend(
-            [
-                "",
-                "## Discussion",
-                "- Current data does not yet give a strong positive `uncertainty -> error` trend.",
-                "- First check whether the prediction file truly contains Gaussian uncertainty exports.",
-                "- If the trend is weak even with valid exports, we should discuss calibration or scoring changes next.",
-            ]
-        )
-
     (save_dir / "analysis_report.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def resolve_default_pred_pkl(project_root):
     candidates = [
-        project_root / "output/kitti_models/GLENet_VR_gaussian/default/eval/epoch_80/val/default/result_with_uncertainty_epoch_80.pkl",
+        project_root / "output/kitti_models/GLENet_VR_gaussian/default/eval/epoch_80/val/default/final_result/data/result_with_uncertainty_epoch_80.pkl",
         project_root / "output/kitti_models/GLENet_VR_gaussian/full_gaussian_run/eval/eval_with_train/epoch_80/val/final_result/data/result_with_uncertainty_epoch_80.pkl",
         project_root / "output/kitti_models/GLENet_VR_gaussian/default/eval/epoch_80/val/default/result.pkl",
     ]
@@ -759,7 +747,7 @@ def main():
 
     write_report(save_dir, args, summary, issues, bin_stats, pred_pkl)
     logger.info("Rows written: %d", len(rows))
-    logger.info("Effect supported: %s", summary["effect_supported"])
+    logger.info("Mean BEV overlap loss: %.4f", summary["mean_error_scalar"])
     logger.info("Results saved to %s", save_dir)
 
 

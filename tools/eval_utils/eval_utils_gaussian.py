@@ -27,7 +27,7 @@ def eval_one_epoch_gaussian(cfg, args, model, dataloader, epoch_id, logger, dist
 
     logger.info('*************** EPOCH %s EVALUATION (Gaussian Mode) *****************' % epoch_id)
     if dist_test:
-        logger.info('Distributed testing not fully supported in this custom script yet (use single GPU for safety)')
+        logger.info('Use a single GPU for Gaussian export. Only rank zero writes predictions.')
 
     model.eval()
     if cfg.LOCAL_RANK == 0:

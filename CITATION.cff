@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use SIGMA, please cite the paper below."
+type: software
+title: "SIGMA 3D Bounding Box Uncertainty"
+repository-code: https://github.com/cjychenjiayi/3D_Bbox_uncertainty
+authors:
+  - {given-names: Jiayi, family-names: Chen}
+  - {given-names: Shuai, family-names: Wang}
+  - {given-names: Guangxu, family-names: Zhu}
+  - {given-names: Derrick Wing Kwan, family-names: Ng}
+  - {given-names: Chengzhong, family-names: Xu}
+  - {given-names: Kaibin, family-names: Huang}
+preferred-citation:
+  type: article
+  title: "Not All Uncertainty Matters: Simulation-in-the-Loop Fast-Slow Reasoning for Decision-Critical Autonomous Driving System"
+  authors:
+    - {given-names: Jiayi, family-names: Chen}
+    - {given-names: Shuai, family-names: Wang}
+    - {given-names: Guangxu, family-names: Zhu}
+    - {given-names: Derrick Wing Kwan, family-names: Ng}
+    - {given-names: Chengzhong, family-names: Xu}
+    - {given-names: Kaibin, family-names: Huang}
+  journal: "arXiv preprint arXiv:2610.09520"
+  year: 2026
+  url: https://arxiv.org/abs/2610.09520

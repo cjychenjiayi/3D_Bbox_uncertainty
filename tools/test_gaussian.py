@@ -130,8 +130,7 @@ def main():
     model = build_network(model_cfg=cfg.MODEL, num_class=len(cfg.CLASS_NAMES), dataset=test_set)
     with torch.no_grad():
         if args.eval_all:
-            logger.warning("Evaluating all ckpts is not recommended for Gaussian dumping. Proceeding with single logic if possible.")
-            # Simplified logic: just eval the provided ckpt if eval_all is set but my logic assumes single
+            logger.warning("Gaussian export processes one checkpoint. Specify its path with --ckpt.")
             if args.ckpt:
                 eval_single_ckpt(model, test_loader, args, eval_output_dir, logger, epoch_id, dist_test=dist_test)
             else:
